@@ -1,26 +1,91 @@
-import React from "react";
+import React, { useState } from "react";
 import type { NextPage } from "next";
 
 import NoSSR from "../components/NoSSR";
-import Layout from "../components/Layout";
+import Meta from "../components/Meta";
+import Sidebar from "../components/Sidebar";
+import TopBar from "../components/TopBar";
 import Ticker from "../components/Ticker";
+import Portfolio from "../components/Portfolio";
+import Watchlist from "../components/Watchlist";
+import NewsFeed from "../components/NewsFeed";
+import CoinDetail from "../components/CoinDetail";
+import { TickerProvider, useTickerContext } from "../context/TickerContext";
+
+function HomeContent() {
+  const [activeTab, setActiveTab] = useState("market");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [currency, setCurrency] = useState("USD");
+  const [selectedCoinId, setSelectedCoinId] = useState<string | null>(null);
+
+  const { cryptos, sparklines, marketData, favorites, toggleFavorite } = useTickerContext();
+
+  const selectedCrypto = cryptos.find((c) => c.id === selectedCoinId) || null;
+
+  const renderContent = () => {
+    switch (activeTab) {
+      case "portfolio":
+        return <Portfolio />;
+      case "watchlist":
+        return (
+          <Watchlist
+            cryptos={cryptos}
+            sparklines={sparklines}
+            marketData={marketData}
+            favorites={favorites}
+            onToggleFavorite={toggleFavorite}
+            onSelectCoin={setSelectedCoinId}
+          />
+        );
+      case "news":
+        return <NewsFeed />;
+      default:
+        return <Ticker searchQuery={searchQuery} onSelectCoin={setSelectedCoinId} />;
+    }
+  };
+
+  return (
+    <NoSSR>
+      <Meta />
+      <div className="min-h-screen bg-dark-bg">
+        {/* Sidebar */}
+        <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
+
+        {/* Main Content */}
+        <div className="ml-72">
+          {/* Top Bar */}
+          <TopBar
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            currency={currency}
+            onCurrencyChange={setCurrency}
+          />
+
+          {/* Page Content */}
+          <main className="p-6">
+            {renderContent()}
+          </main>
+        </div>
+
+        {/* Coin Detail Drawer */}
+        {selectedCrypto && (
+          <CoinDetail
+            crypto={selectedCrypto}
+            marketData={marketData[selectedCrypto.id]}
+            sparkline={sparklines[selectedCrypto.id]}
+            onClose={() => setSelectedCoinId(null)}
+          />
+        )}
+      </div>
+    </NoSSR>
+  );
+}
 
 const Home: NextPage = () => {
   return (
-    <NoSSR>
-      <Layout>
-        <div className="py-24 sm:py-32 lg:py-40">
-          <div className="mx-auto max-w-7xl px-2 lg:px-4">
-            {/* TODO: header code */}
-
-            {/* Main content - crypto cards */}
-            <Ticker />
-
-            {/* TODO: footer code */}
-          </div>
-        </div>
-      </Layout>
-    </NoSSR>
+    <TickerProvider>
+      <HomeContent />
+    </TickerProvider>
   );
 };
 

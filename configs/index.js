@@ -1,8 +1,22 @@
+const COINGECKO_IDS = {
+  BTC: "bitcoin",
+  ETH: "ethereum",
+  BNB: "binancecoin",
+  XRP: "ripple",
+  DOGE: "dogecoin",
+  SOL: "solana",
+  SHIB: "shiba-inu",
+  APE: "apecoin",
+  NEAR: "near",
+  LUNC: "terra-luna",
+  AVAX: "avalanche-2",
+};
+
 const CRYPTOCURRENCIES = [
   {
     id: "BTC",
     name: "Bitcoin",
-    symbol: "BTCBUSD",
+    symbol: "BTCUSDT",
     iconCode: 1,
     price: 0,
     prevPrice: 0,
@@ -12,8 +26,8 @@ const CRYPTOCURRENCIES = [
   },
   {
     id: "ETH",
-    name: "Etherium",
-    symbol: "ETHBUSD",
+    name: "Ethereum",
+    symbol: "ETHUSDT",
     iconCode: 1027,
     price: 0,
     prevPrice: 0,
@@ -24,7 +38,7 @@ const CRYPTOCURRENCIES = [
   {
     id: "BNB",
     name: "BNB",
-    symbol: "BNBBUSD",
+    symbol: "BNBUSDT",
     iconCode: 1839,
     price: 0,
     prevPrice: 0,
@@ -35,7 +49,7 @@ const CRYPTOCURRENCIES = [
   {
     id: "XRP",
     name: "XRP",
-    symbol: "XRPBUSD",
+    symbol: "XRPUSDT",
     iconCode: 52,
     price: 0,
     prevPrice: 0,
@@ -46,7 +60,7 @@ const CRYPTOCURRENCIES = [
   {
     id: "DOGE",
     name: "Dogecoin",
-    symbol: "DOGEBUSD",
+    symbol: "DOGEUSDT",
     iconCode: 74,
     price: 0,
     prevPrice: 0,
@@ -55,20 +69,9 @@ const CRYPTOCURRENCIES = [
     explorer: "https://blockchair.com/dogecoin",
   },
   {
-    id: "MATIC",
-    name: "Polygon",
-    symbol: "MATICBUSD",
-    iconCode: 3890,
-    price: 0,
-    prevPrice: 0,
-    highPrice: 0,
-    lowPrice: 0,
-    explorer: "https://polygonscan.com",
-  },
-  {
     id: "SOL",
     name: "Solana",
-    symbol: "SOLBUSD",
+    symbol: "SOLUSDT",
     iconCode: 5426,
     price: 0,
     prevPrice: 0,
@@ -79,7 +82,7 @@ const CRYPTOCURRENCIES = [
   {
     id: "SHIB",
     name: "Shiba Inu",
-    symbol: "SHIBBUSD",
+    symbol: "SHIBUSDT",
     iconCode: 5994,
     price: 0,
     prevPrice: 0,
@@ -91,7 +94,7 @@ const CRYPTOCURRENCIES = [
   {
     id: "APE",
     name: "ApeCoin",
-    symbol: "APEBUSD",
+    symbol: "APEUSDT",
     iconCode: 18876,
     price: 0,
     prevPrice: 0,
@@ -103,7 +106,7 @@ const CRYPTOCURRENCIES = [
   {
     id: "NEAR",
     name: "NEAR Protocol",
-    symbol: "NEARBUSD",
+    symbol: "NEARUSDT",
     iconCode: 6535,
     price: 0,
     prevPrice: 0,
@@ -114,7 +117,7 @@ const CRYPTOCURRENCIES = [
   {
     id: "LUNC",
     name: "Terra Classic",
-    symbol: "LUNCBUSD",
+    symbol: "LUNCUSDT",
     iconCode: 4172,
     price: 0,
     prevPrice: 0,
@@ -123,15 +126,15 @@ const CRYPTOCURRENCIES = [
     explorer: "https://finder.terra.money/classic",
   },
   {
-    id: "LUNA",
-    name: "Terra",
-    symbol: "LUNABUSD",
-    iconCode: 20314,
+    id: "AVAX",
+    name: "Avalanche",
+    symbol: "AVAXUSDT",
+    iconCode: 5805,
     price: 0,
     prevPrice: 0,
     highPrice: 0,
     lowPrice: 0,
-    explorer: "https://finder.terra.money",
+    explorer: "https://snowtrace.io",
   },
 ];
-export { CRYPTOCURRENCIES };
+export { CRYPTOCURRENCIES, COINGECKO_IDS };

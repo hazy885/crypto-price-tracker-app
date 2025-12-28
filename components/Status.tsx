@@ -7,8 +7,9 @@ interface Props {
 
 export default function Status({ label, value }: Props) {
   return (
-    <div>
-      {/* TODO: crypto status code */}
+    <div className="flex justify-between text-sm">
+      <span className="text-text-secondary">{label}</span>
+      <span className="font-medium text-text-primary">{value}</span>
     </div>
   );
 }
